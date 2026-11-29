@@ -81,6 +81,31 @@ public sealed class DialogService
 
     public DialogService(ILogger<DialogService> logger) => _logger = logger;
 
+    /// <summary>A message with one button (the help)</summary>
+    public async Task ShowInfoDialogAsync(string title, string message)
+    {
+        try
+        {
+            var owner = (App.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
+            if (owner == null) return;
+
+            var box = MessageBoxManager.GetMessageBoxCustom(new MessageBoxCustomParams
+            {
+                ContentTitle = title,
+                ContentMessage = message,
+                Icon = MsBox.Avalonia.Enums.Icon.Info,
+                ButtonDefinitions = new[] { new ButtonDefinition { Name = Loc.T("Zatvori"), IsDefault = true, IsCancel = true } },
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                MaxWidth = 640
+            });
+            await box.ShowWindowDialogAsync(owner);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "The information dialog failed");
+        }
+    }
+
     public async Task<bool> ShowConfirmDialogAsync(string title, string message)
     {
         try
@@ -93,10 +118,10 @@ public sealed class DialogService
                 ContentTitle = title,
                 ContentMessage = message,
                 Icon = MsBox.Avalonia.Enums.Icon.Question,
-                ButtonDefinitions = new[] { new ButtonDefinition { Name = "Da", IsDefault = true }, new ButtonDefinition { Name = "Ne", IsCancel = true } },
+                ButtonDefinitions = new[] { new ButtonDefinition { Name = Loc.T("Da"), IsDefault = true }, new ButtonDefinition { Name = Loc.T("Ne"), IsCancel = true } },
                 WindowStartupLocation = WindowStartupLocation.CenterOwner
             });
-            return await box.ShowWindowDialogAsync(owner) == "Da";
+            return await box.ShowWindowDialogAsync(owner) == Loc.T("Da");
         }
         catch (Exception ex)
         {

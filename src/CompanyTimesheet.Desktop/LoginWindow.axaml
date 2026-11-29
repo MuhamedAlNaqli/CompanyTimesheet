@@ -25,6 +25,8 @@
                 </StackPanel>
             </StackPanel>
 
+            <ProgressBar Name="EmpLoginBusy" IsIndeterminate="True" IsVisible="{Binding IsBusy}" Height="3"/>
+
             <!-- A saved sign-in is being tried -->
             <StackPanel Name="EmpRestoring" IsVisible="{Binding IsRestoring}" Spacing="10" Margin="0,24">
                 <ProgressBar IsIndeterminate="True" Width="160"/>
@@ -39,8 +41,9 @@
                 </StackPanel>
                 <StackPanel Spacing="4">
                     <TextBlock Text="{em:Tr 'Lozinka'}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource AppText}"/>
-                    <TextBox Name="EmpLoginPassword" Text="{Binding LoginPassword}" PasswordChar="●" Watermark="{em:Tr 'Upišite lozinku'}" Padding="12,10" FontSize="13"/>
+                    <TextBox Name="EmpLoginPassword" Text="{Binding LoginPassword}" PasswordChar="●" RevealPassword="{Binding #EmpShowLoginPassword.IsChecked}" Watermark="{em:Tr 'Upišite lozinku'}" Padding="12,10" FontSize="13"/>
                 </StackPanel>
+                <CheckBox Name="EmpShowLoginPassword" Content="{em:Tr 'Prikaži lozinku'}" FontSize="13" Foreground="{DynamicResource AppText}"/>
                 <CheckBox Name="EmpLoginRemember" IsChecked="{Binding LoginRemember}" Content="{em:Tr 'Zapamti me na ovom računaru'}" FontSize="13" Foreground="{DynamicResource AppText}"/>
             </StackPanel>
 
@@ -48,8 +51,9 @@
             <StackPanel IsVisible="{Binding MustChangePassword}" Spacing="12">
                 <TextBlock Text="{em:Tr 'Izaberite svoju lozinku'}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource AppTextStrong}" HorizontalAlignment="Center"/>
                 <TextBlock Text="{em:Tr 'Administrator je postavio vašu prvu lozinku. Izaberite novu, od najmanje 10 znakova.'}" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource AppTextMuted}"/>
-                <TextBox Name="EmpNewPassword" Text="{Binding NewPassword}" PasswordChar="●" Watermark="{em:Tr 'Nova lozinka'}" Padding="12,10" FontSize="13"/>
-                <TextBox Name="EmpNewPasswordAgain" Text="{Binding NewPasswordAgain}" PasswordChar="●" Watermark="{em:Tr 'Ponovite novu lozinku'}" Padding="12,10" FontSize="13"/>
+                <TextBox Name="EmpNewPassword" Text="{Binding NewPassword}" PasswordChar="●" RevealPassword="{Binding #EmpShowNewPassword.IsChecked}" Watermark="{em:Tr 'Nova lozinka'}" Padding="12,10" FontSize="13"/>
+                <TextBox Name="EmpNewPasswordAgain" Text="{Binding NewPasswordAgain}" PasswordChar="●" RevealPassword="{Binding #EmpShowNewPassword.IsChecked}" Watermark="{em:Tr 'Ponovite novu lozinku'}" Padding="12,10" FontSize="13"/>
+                <CheckBox Name="EmpShowNewPassword" Content="{em:Tr 'Prikaži lozinku'}" FontSize="13" Foreground="{DynamicResource AppText}"/>
             </StackPanel>
 
             <!-- Messages -->

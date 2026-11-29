@@ -9,8 +9,17 @@
         WindowStartupLocation="CenterScreen">
 
     <!-- The window of an administrator. The side bar chooses a section (overview, people, codes, holidays, audit log); this window shows it. -->
+    <Window.KeyBindings>
+        <KeyBinding Gesture="F5" Command="{Binding RefreshCurrentCommand}"/>
+        <KeyBinding Gesture="Ctrl+N" Command="{Binding NewItemCommand}"/>
+        <KeyBinding Gesture="F1" Command="{Binding ShowHelpCommand}"/>
+        <KeyBinding Gesture="Alt+Left" Command="{Binding StepMonthCommand}" CommandParameter="-1"/>
+        <KeyBinding Gesture="Alt+Right" Command="{Binding StepMonthCommand}" CommandParameter="1"/>
+    </Window.KeyBindings>
+
     <Grid ColumnDefinitions="Auto,*">
     <em:SideBar Grid.Column="0"/>
+    <ProgressBar Grid.Column="1" VerticalAlignment="Top" Height="3" IsIndeterminate="True" IsVisible="{Binding IsBusy}" IsHitTestVisible="False" Name="EmpBusyBar"/>
     <Grid Grid.Column="1" Margin="24,20" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
 
         <!-- Header: the section and what it is for -->
@@ -64,12 +73,12 @@
 
                 <!-- Holidays: the year, and a holiday to add -->
                 <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding Admin.ShowHolidays}">
-                    <Button Name="EmpHolidayPrevious" Command="{Binding ChangeHolidayYearCommand}" CommandParameter="-1" Classes="secondary" Padding="10,9" ToolTip.Tip="{em:Tr 'Prethodna godina'}">
+                    <Button AutomationProperties.Name="{em:Tr 'Prethodna godina'}" Name="EmpHolidayPrevious" Command="{Binding ChangeHolidayYearCommand}" CommandParameter="-1" Classes="secondary" Padding="10,9" ToolTip.Tip="{em:Tr 'Prethodna godina'}">
                         <materialIcons:MaterialIcon Kind="ChevronLeft" Width="18" Height="18"/>
                     </Button>
                     <TextBlock Name="EmpHolidayYear" Text="{Binding Admin.HolidayYear}" FontSize="18" FontWeight="SemiBold" MinWidth="56" TextAlignment="Center" VerticalAlignment="Center"
                                Foreground="{DynamicResource AppTextStrong}"/>
-                    <Button Name="EmpHolidayNext" Command="{Binding ChangeHolidayYearCommand}" CommandParameter="1" Classes="secondary" Padding="10,9" ToolTip.Tip="{em:Tr 'Sljedeća godina'}">
+                    <Button AutomationProperties.Name="{em:Tr 'Sljedeća godina'}" Name="EmpHolidayNext" Command="{Binding ChangeHolidayYearCommand}" CommandParameter="1" Classes="secondary" Padding="10,9" ToolTip.Tip="{em:Tr 'Sljedeća godina'}">
                         <materialIcons:MaterialIcon Kind="ChevronRight" Width="18" Height="18"/>
                     </Button>
                     <DatePicker Name="EmpHolidayDate" Classes="form" SelectedDate="{Binding Admin.NewHolidayDate}" Width="200" Margin="12,0,0,0" VerticalAlignment="Center"/>
@@ -86,7 +95,7 @@
                 </StackPanel>
 
                 <!-- Audit log -->
-                <Button Name="EmpAuditButton" Command="{Binding VerifyAuditCommand}" IsEnabled="{Binding !IsBusy}" IsVisible="{Binding Admin.ShowAudit}" Classes="primary" Padding="14,9"
+                <Button AutomationProperties.Name="{em:Tr 'Revizijski dnevnik bilježi ko je i kada šta promijenio: osobe, uloge, predaje i odluke o šihtaricama. Provjera potvrđuje da zapisi nisu naknadno mijenjani.'}" Name="EmpAuditButton" Command="{Binding VerifyAuditCommand}" IsEnabled="{Binding !IsBusy}" IsVisible="{Binding Admin.ShowAudit}" Classes="primary" Padding="14,9"
                         ToolTip.Tip="{em:Tr 'Revizijski dnevnik bilježi ko je i kada šta promijenio: osobe, uloge, predaje i odluke o šihtaricama. Provjera potvrđuje da zapisi nisu naknadno mijenjani.'}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <materialIcons:MaterialIcon Kind="ShieldCheck" Width="18" Height="18"/>
@@ -94,21 +103,21 @@
                     </StackPanel>
                 </Button>
 
-                <Button Name="EmpAdminRefreshButton" Command="{Binding ShowAdminCommand}" IsEnabled="{Binding !IsBusy}" Classes="secondary" Padding="10,9" ToolTip.Tip="{em:Tr 'Osvježi'}">
+                <Button AutomationProperties.Name="{em:Tr 'Osvježi'}" Name="EmpAdminRefreshButton" Command="{Binding ShowAdminCommand}" IsEnabled="{Binding !IsBusy}" Classes="secondary" Padding="10,9" ToolTip.Tip="{em:Tr 'Osvježi'}">
                     <materialIcons:MaterialIcon Kind="Refresh" Width="18" Height="18"/>
                 </Button>
             </StackPanel>
 
             <!-- People: a table or the chart of the hierarchy -->
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" IsVisible="{Binding Admin.ShowPeople}">
-                <Button Name="EmpAdminListButton" Command="{Binding Admin.ShowListViewCommand}" Classes.primary="{Binding Admin.ShowList}" Classes.secondary="{Binding !Admin.ShowList}"
+                <Button AutomationProperties.Name="{em:Tr 'Prikaži kao tabelu'}" Name="EmpAdminListButton" Command="{Binding Admin.ShowListViewCommand}" Classes.primary="{Binding Admin.ShowList}" Classes.secondary="{Binding !Admin.ShowList}"
                         Padding="12,9" ToolTip.Tip="{em:Tr 'Prikaži kao tabelu'}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <materialIcons:MaterialIcon Kind="FormatListBulleted" Width="18" Height="18"/>
                         <TextBlock Text="{em:Tr 'Lista'}"/>
                     </StackPanel>
                 </Button>
-                <Button Name="EmpAdminChartButton" Command="{Binding Admin.ShowChartViewCommand}" Classes.primary="{Binding Admin.ShowChart}" Classes.secondary="{Binding !Admin.ShowChart}"
+                <Button AutomationProperties.Name="{em:Tr 'Prikaži hijerarhiju kao stablo'}" Name="EmpAdminChartButton" Command="{Binding Admin.ShowChartViewCommand}" Classes.primary="{Binding Admin.ShowChart}" Classes.secondary="{Binding !Admin.ShowChart}"
                         Padding="12,9" ToolTip.Tip="{em:Tr 'Prikaži hijerarhiju kao stablo'}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <materialIcons:MaterialIcon Kind="FileTree" Width="18" Height="18"/>
@@ -207,11 +216,11 @@
                                                     <TextBlock Text="{Binding RolesText}" FontSize="11" Foreground="#B45309"/>
                                                 </StackPanel>
                                                 <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                                    <Button AutomationProperties.AutomationId="AdminResetPasswordButton" Classes="icon" Width="32" Height="32" IsVisible="{Binding HasUsername}" ToolTip.Tip="{em:Tr 'Postavi privremenu lozinku'}"
+                                                    <Button AutomationProperties.Name="{em:Tr 'Postavi privremenu lozinku'}" AutomationProperties.AutomationId="AdminResetPasswordButton" Classes="icon" Width="32" Height="32" IsVisible="{Binding HasUsername}" ToolTip.Tip="{em:Tr 'Postavi privremenu lozinku'}"
                                                             Command="{Binding $parent[Window].DataContext.ResetPasswordCommand}" CommandParameter="{Binding}">
                                                         <materialIcons:MaterialIcon Kind="KeyChange" Width="16" Height="16"/>
                                                     </Button>
-                                                    <Button Classes="icon" Width="32" Height="32" ToolTip.Tip="{em:Tr 'Uredi osobu'}"
+                                                    <Button AutomationProperties.Name="{em:Tr 'Uredi osobu'}" Classes="icon" Width="32" Height="32" ToolTip.Tip="{em:Tr 'Uredi osobu'}"
                                                             Command="{Binding $parent[Window].DataContext.EditEmployeeCommand}" CommandParameter="{Binding}">
                                                         <materialIcons:MaterialIcon Kind="PencilOutline" Width="16" Height="16"/>
                                                     </Button>
@@ -275,11 +284,11 @@
                                                 <TextBlock Grid.Column="3" Text="{Binding UnitShort}" VerticalAlignment="Center" Foreground="{DynamicResource AppText}"/>
                                                 <TextBlock Grid.Column="4" Text="{Binding StatusText}" VerticalAlignment="Center" Foreground="{DynamicResource AppText}"/>
                                                 <TextBlock Grid.Column="5" Text="{Binding OriginText}" VerticalAlignment="Center" Foreground="{DynamicResource AppTextMuted}"/>
-                                                <Button Grid.Column="6" Classes="icon" Width="32" Height="32" ToolTip.Tip="{em:Tr 'Uredi šifru'}" HorizontalAlignment="Right"
+                                                <Button AutomationProperties.Name="{em:Tr 'Uredi šifru'}" Grid.Column="6" Classes="icon" Width="32" Height="32" ToolTip.Tip="{em:Tr 'Uredi šifru'}" HorizontalAlignment="Right"
                                                         Command="{Binding $parent[Window].DataContext.EditCodeCommand}" CommandParameter="{Binding}">
                                                     <materialIcons:MaterialIcon Kind="PencilOutline" Width="16" Height="16"/>
                                                 </Button>
-                                                <Button Grid.Column="6" Classes="icon" Width="32" Height="32" ToolTip.Tip="{em:Tr 'Obriši šifru'}" HorizontalAlignment="Left"
+                                                <Button AutomationProperties.Name="{em:Tr 'Obriši šifru'}" Grid.Column="6" Classes="icon" Width="32" Height="32" ToolTip.Tip="{em:Tr 'Obriši šifru'}" HorizontalAlignment="Left"
                                                         IsVisible="{Binding CanDelete}"
                                                         Command="{Binding $parent[Window].DataContext.DeleteCodeCommand}" CommandParameter="{Binding}">
                                                     <materialIcons:MaterialIcon Kind="TrashCanOutline" Width="15" Height="15" Foreground="{DynamicResource AppDanger}"/>
@@ -317,11 +326,11 @@
                                             <TextBlock Grid.Column="1" Text="{Binding WeekdayText}" VerticalAlignment="Center" Foreground="{DynamicResource AppTextMuted}"/>
                                             <TextBlock Grid.Column="2" Text="{Binding Name}" VerticalAlignment="Center" Foreground="{DynamicResource AppTextStrong}" TextTrimming="CharacterEllipsis" Opacity="{Binding RowOpacity}"/>
                                             <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="2" HorizontalAlignment="Right" IsVisible="{Binding CanEdit}">
-                                                <Button Classes="icon" Width="32" Height="32" ToolTip.Tip="{em:Tr 'Uredi praznik'}"
+                                                <Button AutomationProperties.Name="{em:Tr 'Uredi praznik'}" Classes="icon" Width="32" Height="32" ToolTip.Tip="{em:Tr 'Uredi praznik'}"
                                                         Command="{Binding $parent[Window].DataContext.EditHolidayCommand}" CommandParameter="{Binding}">
                                                     <materialIcons:MaterialIcon Kind="PencilOutline" Width="16" Height="16"/>
                                                 </Button>
-                                                <Button Classes="icon" Width="32" Height="32" ToolTip.Tip="{em:Tr 'Ukloni praznik'}"
+                                                <Button AutomationProperties.Name="{em:Tr 'Ukloni praznik'}" Classes="icon" Width="32" Height="32" ToolTip.Tip="{em:Tr 'Ukloni praznik'}"
                                                         Command="{Binding $parent[Window].DataContext.RemoveHolidayCommand}" CommandParameter="{Binding}">
                                                     <materialIcons:MaterialIcon Kind="TrashCanOutline" Width="15" Height="15" Foreground="{DynamicResource AppDanger}"/>
                                                 </Button>

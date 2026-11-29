@@ -461,6 +461,7 @@ public partial class EmployeeViewModel : ObservableObject
     private async Task ClearDayAsync(EmployeeDayRow? row)
     {
         if (row == null || !IsEditable || !row.HasEntries) return;
+        if (!await _dialogs.ConfirmAsync(Loc.T("Obriši unose dana"), Loc.F("Obrisati sve unose za {0}?", EmployeeFormat.Date(row.Date)))) return;
 
         await RunAsync(async () =>
         {

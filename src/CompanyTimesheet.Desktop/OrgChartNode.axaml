@@ -15,7 +15,7 @@
             <Border Grid.ColumnSpan="2" Width="1" HorizontalAlignment="Center" Background="{DynamicResource AppBorderStrong}"/>
         </Grid>
 
-        <Button Name="OrgBox" Margin="6,0" Padding="12,8" MinWidth="170" MaxWidth="220" HorizontalAlignment="Center" HorizontalContentAlignment="Stretch"
+        <Button AutomationProperties.Name="{em:Tr 'Uredi osobu'}" Name="OrgBox" Margin="6,0" Padding="12,8" MinWidth="170" MaxWidth="220" HorizontalAlignment="Center" HorizontalContentAlignment="Stretch"
                 Background="{DynamicResource AppSurface}" BorderBrush="{DynamicResource AppBorderStrong}" BorderThickness="1" CornerRadius="10"
                 Command="{Binding $parent[Window].DataContext.EditEmployeeCommand}" CommandParameter="{Binding Row}"
                 ToolTip.Tip="{em:Tr 'Uredi osobu'}">
@@ -30,7 +30,7 @@
             </StackPanel>
         </Button>
 
-        <Button Name="OrgToggle" IsVisible="{Binding HasChildren}" Command="{Binding ToggleCommand}" Classes="secondary" Padding="0" MinHeight="22" Width="26" Height="22"
+        <Button AutomationProperties.Name="{em:Tr 'Prikaži ili sakrij podređene'}" Name="OrgToggle" IsVisible="{Binding HasChildren}" Command="{Binding ToggleCommand}" Classes="secondary" Padding="0" MinHeight="22" Width="26" Height="22"
                 HorizontalAlignment="Center" Margin="0,4,0,0" CornerRadius="11" ToolTip.Tip="{em:Tr 'Prikaži ili sakrij podređene'}">
             <Panel>
                 <materialIcons:MaterialIcon Kind="ChevronUp" Width="16" Height="16" IsVisible="{Binding IsExpanded}"/>

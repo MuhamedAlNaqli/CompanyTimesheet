@@ -125,6 +125,7 @@ public class EmployeeViewModelTests
         public Task<SaveCodeRequest?> CodeEditAsync(CodeEditViewModel viewModel) { Asked.Add("code-edit " + viewModel.Title); return Task.FromResult(CodeEdit); }
 
         public Task<bool> ConfirmAsync(string title, string message) { Asked.Add(title + ": " + message); return Task.FromResult(Answer); }
+        public Task InfoAsync(string title, string message) { Asked.Add("info " + title); return Task.CompletedTask; }
         public Task<EntryResult?> EntryAsync(EntryViewModel viewModel) { Asked.Add("entry"); return Task.FromResult(Entry); }
         public Task<string?> PromptAsync(TextPromptViewModel viewModel) { Asked.Add("prompt"); return Task.FromResult(Prompted); }
     }
@@ -931,6 +932,27 @@ public class EmployeeViewModelTests
         CollectionAssert.AreEqual(new[] { "Z-002" }, vm.Admin.Rows.Select(r => r.Code).ToArray());
         vm.Admin.Filter = "AMRA";
         CollectionAssert.AreEqual(new[] { "Z-001" }, vm.Admin.Rows.Select(r => r.Code).ToArray(), "also by user name, without regard to case");
+    }
+
+    [TestMethod]
+    public async Task Help_IsShownOnRequest_AndNewItemAndRefreshWorkWithoutAWindow()
+    {
+        var (vm, client, dialogs, _, _) = CreateWith(out _, out _, out var admin);
+        client.IsAdmin = true;
+        admin.Employees = new() { Person("Z-001", "Amra Adžamija") };
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        await vm.ShowHelpCommand.ExecuteAsync(null);
+        CollectionAssert.Contains(dialogs.Asked, "info Pomoć");
+
+        admin.Calls.Clear();
+        await vm.RefreshCurrentCommand.ExecuteAsync(null);
+        CollectionAssert.Contains(admin.Calls, "employees", "F5 reads the administration again");
+
+        dialogs.Asked.Clear();
+        await vm.OpenAdminSectionCommand.ExecuteAsync(AdminViewModel.PeopleSection);
+        await vm.NewItemCommand.ExecuteAsync(null);
+        Assert.IsTrue(dialogs.Asked.Any(x => x.StartsWith("admin-edit")), "Ctrl+N in the people opens the new person");
     }
 
     [TestMethod]

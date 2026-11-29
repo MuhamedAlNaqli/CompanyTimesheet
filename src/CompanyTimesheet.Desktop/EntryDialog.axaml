@@ -73,13 +73,13 @@
         <TextBlock Name="EntryDialogError" Text="{Binding Error}" Classes="error" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
 
         <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
-            <Button Name="EntryCancelButton" Command="{Binding CancelCommand}" Classes="dialog secondary">
+            <Button Name="EntryCancelButton" IsCancel="True" Command="{Binding CancelCommand}" Classes="dialog secondary">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <materialIcons:MaterialIcon Kind="Close" Width="18" Height="18"/>
                     <TextBlock Text="{em:Tr 'Odustani'}"/>
                 </StackPanel>
             </Button>
-            <Button Name="EntrySaveButton" Command="{Binding SaveCommand}" Classes="dialog primary">
+            <Button Name="EntrySaveButton" IsDefault="True" Command="{Binding SaveCommand}" Classes="dialog primary">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <materialIcons:MaterialIcon Kind="ContentSave" Width="18" Height="18"/>
                     <TextBlock Text="{em:Tr 'Sačuvaj'}"/>

@@ -29,8 +29,8 @@
 
             <TextBlock Name="CodeError" Text="{Binding Error}" Classes="error" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
             <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
-                <Button Name="CodeCancelButton" Command="{Binding CancelCommand}" Classes="dialog secondary"><TextBlock Text="{em:Tr 'Odustani'}"/></Button>
-                <Button Name="CodeSaveButton" Command="{Binding SaveCommand}" Classes="dialog primary"><TextBlock Text="{em:Tr 'Sačuvaj'}"/></Button>
+                <Button Name="CodeCancelButton" IsCancel="True" Command="{Binding CancelCommand}" Classes="dialog secondary"><TextBlock Text="{em:Tr 'Odustani'}"/></Button>
+                <Button Name="CodeSaveButton" IsDefault="True" Command="{Binding SaveCommand}" Classes="dialog primary"><TextBlock Text="{em:Tr 'Sačuvaj'}"/></Button>
             </StackPanel>
         </StackPanel>
     </ScrollViewer>

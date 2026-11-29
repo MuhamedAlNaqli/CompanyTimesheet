@@ -38,7 +38,7 @@
     <Border Width="{Binding SidebarWidth}" Background="{DynamicResource AppSidebar}" BorderBrush="{DynamicResource AppBorder}" BorderThickness="0,0,1,0">
         <Grid RowDefinitions="Auto,*,Auto" Margin="8,12">
 
-            <Button Name="SidebarToggleButton" Grid.Row="0" Classes="sidebar-nav" Command="{Binding ToggleSidebarCommand}" ToolTip.Tip="{em:Tr 'Proširi ili skupi izbornik'}">
+            <Button AutomationProperties.Name="{em:Tr 'Proširi ili skupi izbornik'}" Name="SidebarToggleButton" Grid.Row="0" Classes="sidebar-nav" Command="{Binding ToggleSidebarCommand}" ToolTip.Tip="{em:Tr 'Proširi ili skupi izbornik'}">
                 <StackPanel Orientation="Horizontal" Spacing="12">
                     <materialIcons:MaterialIcon Kind="Menu" Width="20" Height="20"/>
                     <TextBlock Text="{em:Tr 'Evidencija'}" FontWeight="SemiBold" VerticalAlignment="Center" IsVisible="{Binding SidebarShowsText}"/>
@@ -49,43 +49,43 @@
             <ScrollViewer Grid.Row="1" Margin="0,16,0,8" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding IsAdmin}">
             <StackPanel Spacing="4">
                 <!-- An administrator who also approves: two kinds of work -->
-                <Button Name="SidebarNavAdministration" Classes="sidebar-nav" Classes.active="{Binding ShowAdminSections}" IsVisible="{Binding CanSwitchWork}" Command="{Binding OpenAdminWorkCommand}" ToolTip.Tip="{em:Tr 'Administracija'}">
+                <Button AutomationProperties.Name="{em:Tr 'Administracija'}" Name="SidebarNavAdministration" Classes="sidebar-nav" Classes.active="{Binding ShowAdminSections}" IsVisible="{Binding CanSwitchWork}" Command="{Binding OpenAdminWorkCommand}" ToolTip.Tip="{em:Tr 'Administracija'}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <materialIcons:MaterialIcon Kind="ShieldAccountOutline" Width="20" Height="20"/>
                         <TextBlock Text="{em:Tr 'Administracija'}" VerticalAlignment="Center" IsVisible="{Binding SidebarShowsText}"/>
                     </StackPanel>
                 </Button>
-                <Button Name="SidebarNavTeamSheets" Classes="sidebar-nav" Classes.active="{Binding AdminShowsTeam}" IsVisible="{Binding CanSwitchWork}" Command="{Binding OpenTeamWorkCommand}" ToolTip.Tip="{em:Tr 'Šihtarice tima'}">
+                <Button AutomationProperties.Name="{em:Tr 'Šihtarice tima'}" Name="SidebarNavTeamSheets" Classes="sidebar-nav" Classes.active="{Binding AdminShowsTeam}" IsVisible="{Binding CanSwitchWork}" Command="{Binding OpenTeamWorkCommand}" ToolTip.Tip="{em:Tr 'Šihtarice tima'}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <materialIcons:MaterialIcon Kind="AccountGroup" Width="20" Height="20"/>
                         <TextBlock Text="{em:Tr 'Šihtarice tima'}" VerticalAlignment="Center" IsVisible="{Binding SidebarShowsText}"/>
                     </StackPanel>
                 </Button>
-                <Button Name="SidebarNavOverview" IsVisible="{Binding ShowAdminSections}" Classes="sidebar-nav" Classes.active="{Binding Admin.IsOverview}" Command="{Binding OpenAdminSectionCommand}" CommandParameter="overview" ToolTip.Tip="{em:Tr 'Pregled'}">
+                <Button AutomationProperties.Name="{em:Tr 'Pregled'}" Name="SidebarNavOverview" IsVisible="{Binding ShowAdminSections}" Classes="sidebar-nav" Classes.active="{Binding Admin.IsOverview}" Command="{Binding OpenAdminSectionCommand}" CommandParameter="overview" ToolTip.Tip="{em:Tr 'Pregled'}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <materialIcons:MaterialIcon Kind="ViewDashboardOutline" Width="20" Height="20"/>
                         <TextBlock Text="{em:Tr 'Pregled'}" VerticalAlignment="Center" IsVisible="{Binding SidebarShowsText}"/>
                     </StackPanel>
                 </Button>
-                <Button Name="SidebarNavPeople" IsVisible="{Binding ShowAdminSections}" Classes="sidebar-nav" Classes.active="{Binding Admin.ShowPeople}" Command="{Binding OpenAdminSectionCommand}" CommandParameter="people" ToolTip.Tip="{em:Tr 'Osobe'}">
+                <Button AutomationProperties.Name="{em:Tr 'Osobe'}" Name="SidebarNavPeople" IsVisible="{Binding ShowAdminSections}" Classes="sidebar-nav" Classes.active="{Binding Admin.ShowPeople}" Command="{Binding OpenAdminSectionCommand}" CommandParameter="people" ToolTip.Tip="{em:Tr 'Osobe'}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <materialIcons:MaterialIcon Kind="AccountMultipleOutline" Width="20" Height="20"/>
                         <TextBlock Text="{em:Tr 'Osobe'}" VerticalAlignment="Center" IsVisible="{Binding SidebarShowsText}"/>
                     </StackPanel>
                 </Button>
-                <Button Name="SidebarNavCodes" IsVisible="{Binding ShowAdminSections}" Classes="sidebar-nav" Classes.active="{Binding Admin.ShowCodes}" Command="{Binding OpenAdminSectionCommand}" CommandParameter="codes" ToolTip.Tip="{em:Tr 'Šifre'}">
+                <Button AutomationProperties.Name="{em:Tr 'Šifre'}" Name="SidebarNavCodes" IsVisible="{Binding ShowAdminSections}" Classes="sidebar-nav" Classes.active="{Binding Admin.ShowCodes}" Command="{Binding OpenAdminSectionCommand}" CommandParameter="codes" ToolTip.Tip="{em:Tr 'Šifre'}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <materialIcons:MaterialIcon Kind="FormatListNumbered" Width="20" Height="20"/>
                         <TextBlock Text="{em:Tr 'Šifre'}" VerticalAlignment="Center" IsVisible="{Binding SidebarShowsText}"/>
                     </StackPanel>
                 </Button>
-                <Button Name="SidebarNavHolidays" IsVisible="{Binding ShowAdminSections}" Classes="sidebar-nav" Classes.active="{Binding Admin.ShowHolidays}" Command="{Binding OpenAdminSectionCommand}" CommandParameter="holidays" ToolTip.Tip="{em:Tr 'Praznici'}">
+                <Button AutomationProperties.Name="{em:Tr 'Praznici'}" Name="SidebarNavHolidays" IsVisible="{Binding ShowAdminSections}" Classes="sidebar-nav" Classes.active="{Binding Admin.ShowHolidays}" Command="{Binding OpenAdminSectionCommand}" CommandParameter="holidays" ToolTip.Tip="{em:Tr 'Praznici'}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <materialIcons:MaterialIcon Kind="CalendarMonthOutline" Width="20" Height="20"/>
                         <TextBlock Text="{em:Tr 'Praznici'}" VerticalAlignment="Center" IsVisible="{Binding SidebarShowsText}"/>
                     </StackPanel>
                 </Button>
-                <Button Name="SidebarNavAudit" IsVisible="{Binding ShowAdminSections}" Classes="sidebar-nav" Classes.active="{Binding Admin.ShowAudit}" Command="{Binding OpenAdminSectionCommand}" CommandParameter="audit" ToolTip.Tip="{em:Tr 'Revizija'}">
+                <Button AutomationProperties.Name="{em:Tr 'Revizija'}" Name="SidebarNavAudit" IsVisible="{Binding ShowAdminSections}" Classes="sidebar-nav" Classes.active="{Binding Admin.ShowAudit}" Command="{Binding OpenAdminSectionCommand}" CommandParameter="audit" ToolTip.Tip="{em:Tr 'Revizija'}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <materialIcons:MaterialIcon Kind="ShieldCheckOutline" Width="20" Height="20"/>
                         <TextBlock Text="{em:Tr 'Revizija'}" VerticalAlignment="Center" IsVisible="{Binding SidebarShowsText}"/>
@@ -97,7 +97,7 @@
             <StackPanel Grid.Row="2" Spacing="4">
 
                 <!-- Light or dark: the button offers the other one -->
-                <Button Name="SidebarThemeToggle" Classes="sidebar-nav" Command="{Binding ToggleThemeCommand}" ToolTip.Tip="{Binding ThemeToggleText}">
+                <Button AutomationProperties.Name="{Binding ThemeToggleText}" Name="SidebarThemeToggle" Classes="sidebar-nav" Command="{Binding ToggleThemeCommand}" ToolTip.Tip="{Binding ThemeToggleText}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <Grid Classes="theme-icons" Classes.dark="{Binding IsModeDark}" Width="20" Height="20">
                             <materialIcons:MaterialIcon Classes="moon" Kind="WeatherNight" Width="20" Height="20"/>
@@ -108,7 +108,7 @@
                 </Button>
 
                 <!-- The colour palettes live in a pop-up, so a longer list of palettes never crowds the side bar -->
-                <Button Name="SidebarPaletteButton" Classes="sidebar-nav" ToolTip.Tip="{em:Tr 'Boje aplikacije'}">
+                <Button AutomationProperties.Name="{em:Tr 'Boje aplikacije'}" Name="SidebarPaletteButton" Classes="sidebar-nav" ToolTip.Tip="{em:Tr 'Boje aplikacije'}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <Border Width="20" Height="20" Padding="1">
                             <Ellipse Fill="{Binding CurrentPaletteSwatch}"/>
@@ -146,7 +146,7 @@
                 </Button>
 
                 <!-- The language of the interface -->
-                <Button Name="SidebarLanguageButton" Classes="sidebar-nav" ToolTip.Tip="{em:Tr 'Jezik'}">
+                <Button AutomationProperties.Name="{em:Tr 'Jezik'}" Name="SidebarLanguageButton" Classes="sidebar-nav" ToolTip.Tip="{em:Tr 'Jezik'}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <materialIcons:MaterialIcon Kind="Translate" Width="20" Height="20"/>
                         <TextBlock Text="{Binding CurrentLanguageName}" VerticalAlignment="Center" IsVisible="{Binding SidebarShowsText}"/>
@@ -172,13 +172,19 @@
                     </Button.Flyout>
                 </Button>
 
-                <Button Name="EmpUpdateButton" Classes="sidebar-nav" Command="{Binding CheckForUpdatesCommand}" IsEnabled="{Binding !IsBusy}" ToolTip.Tip="{em:Tr 'Provjeri ažuriranja'}">
+                <Button AutomationProperties.Name="{em:Tr 'Pomoć (F1)'}" Name="EmpHelpButton" Classes="sidebar-nav" Command="{Binding ShowHelpCommand}" ToolTip.Tip="{em:Tr 'Pomoć (F1)'}">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <materialIcons:MaterialIcon Kind="HelpCircleOutline" Width="20" Height="20"/>
+                        <TextBlock Text="{em:Tr 'Pomoć'}" VerticalAlignment="Center" IsVisible="{Binding SidebarShowsText}"/>
+                    </StackPanel>
+                </Button>
+                <Button AutomationProperties.Name="{em:Tr 'Provjeri ažuriranja'}" Name="EmpUpdateButton" Classes="sidebar-nav" Command="{Binding CheckForUpdatesCommand}" IsEnabled="{Binding !IsBusy}" ToolTip.Tip="{em:Tr 'Provjeri ažuriranja'}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <materialIcons:MaterialIcon Kind="CloudDownloadOutline" Width="20" Height="20"/>
                         <TextBlock Text="{em:Tr 'Provjeri ažuriranja'}" VerticalAlignment="Center" IsVisible="{Binding SidebarShowsText}"/>
                     </StackPanel>
                 </Button>
-                <Button Name="EmpLogoutButton" Classes="sidebar-nav" Command="{Binding LogoutCommand}" ToolTip.Tip="{em:Tr 'Odjava'}">
+                <Button AutomationProperties.Name="{em:Tr 'Odjava'}" Name="EmpLogoutButton" Classes="sidebar-nav" Command="{Binding LogoutCommand}" ToolTip.Tip="{em:Tr 'Odjava'}">
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <materialIcons:MaterialIcon Kind="Logout" Width="20" Height="20"/>
                         <TextBlock Text="{em:Tr 'Odjava'}" VerticalAlignment="Center" IsVisible="{Binding SidebarShowsText}"/>

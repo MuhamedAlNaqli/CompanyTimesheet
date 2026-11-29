@@ -21,6 +21,9 @@ public interface IEmployeeDialogs
     /// <summary>A yes or no question</summary>
     Task<bool> ConfirmAsync(string title, string message);
 
+    /// <summary>A message to read, with one button</summary>
+    Task InfoAsync(string title, string message);
+
     /// <summary>The dialog for a new or changed entry; null when it was cancelled</summary>
     Task<EntryResult?> EntryAsync(EntryViewModel viewModel);
 
@@ -61,6 +64,8 @@ public sealed class WindowEmployeeDialogs : IEmployeeDialogs
     }
 
     public Task<bool> ConfirmAsync(string title, string message) => _dialogs.ShowConfirmDialogAsync(title, message);
+
+    public Task InfoAsync(string title, string message) => _dialogs.ShowInfoDialogAsync(title, message);
 
     public Task<EntryResult?> EntryAsync(EntryViewModel viewModel) =>
         EmployeeDialogs.ShowAsync<EntryDialog, EntryResult?>(new EntryDialog { DataContext = viewModel }, viewModel);

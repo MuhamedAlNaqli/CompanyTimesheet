@@ -46,13 +46,14 @@
             <TextBlock Text="{em:Tr 'Korisničko ime'}" Classes="label"/>
             <TextBox Name="AdminUsername" Classes="form" Text="{Binding Username}"/>
             <TextBlock Text="{em:Tr 'Nova lozinka (ostavite prazno da se ne mijenja)'}" Classes="label"/>
-            <TextBox Name="AdminNewPassword" Classes="form" Text="{Binding NewPassword}" PasswordChar="●"/>
+            <TextBox Name="AdminNewPassword" Classes="form" Text="{Binding NewPassword}" PasswordChar="●" RevealPassword="{Binding #AdminShowPassword.IsChecked}"/>
+            <CheckBox Name="AdminShowPassword" Content="{em:Tr 'Prikaži lozinku'}"/>
             <CheckBox Name="AdminMustChange" IsChecked="{Binding MustChange}" Content="{em:Tr 'Osoba mora izabrati svoju lozinku pri prvoj prijavi'}"/>
 
             <TextBlock Name="AdminError" Text="{Binding Error}" Classes="error" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
             <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
-                <Button Name="AdminCancelButton" Command="{Binding CancelCommand}" Classes="dialog secondary"><TextBlock Text="{em:Tr 'Odustani'}"/></Button>
-                <Button Name="AdminSaveButton" Command="{Binding SaveCommand}" Classes="dialog primary"><TextBlock Text="{em:Tr 'Sačuvaj'}"/></Button>
+                <Button Name="AdminCancelButton" IsCancel="True" Command="{Binding CancelCommand}" Classes="dialog secondary"><TextBlock Text="{em:Tr 'Odustani'}"/></Button>
+                <Button Name="AdminSaveButton" IsDefault="True" Command="{Binding SaveCommand}" Classes="dialog primary"><TextBlock Text="{em:Tr 'Sačuvaj'}"/></Button>
             </StackPanel>
         </StackPanel>
     </ScrollViewer>

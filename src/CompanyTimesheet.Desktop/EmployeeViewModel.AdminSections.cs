@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.Input;
 using Company.Api.Client;
@@ -23,6 +24,51 @@ public partial class EmployeeViewModel
         // The people and the codes were read when the administration opened; the others show figures that move, so they are read again
         if (section is AdminViewModel.OverviewSection or AdminViewModel.AuditSection or AdminViewModel.HolidaysSection)
             await RunAdminAsync(() => Admin.LoadExtrasAsync(_admin));
+    }
+
+    /// <summary>F5: reads again what the window shows</summary>
+    [RelayCommand]
+    private Task RefreshCurrentAsync()
+    {
+        if (!IsConnected || IsBusy) return Task.CompletedTask;
+        if (InAdmin) return ShowAdminCommand.ExecuteAsync(null);
+        if (InTeam) return ShowTeamCommand.ExecuteAsync(null);
+        if (InApprovals) return ShowApprovalsCommand.ExecuteAsync(null);
+        if (InHome) return ShowHomeCommand.ExecuteAsync(null);
+        return LoadCommand.ExecuteAsync(null);
+    }
+
+    /// <summary>Ctrl+N: the new item of the section that is open (an entry, a person or a code)</summary>
+    [RelayCommand]
+    private Task NewItemAsync()
+    {
+        if (!IsConnected || IsBusy) return Task.CompletedTask;
+        if (InAdmin) return Admin.ShowPeople ? AddEmployeeCommand.ExecuteAsync(null) : Admin.ShowCodes ? AddCodeCommand.ExecuteAsync(null) : Task.CompletedTask;
+        return InSheet && IsEditable ? AddEntryCommand.ExecuteAsync(null) : Task.CompletedTask;
+    }
+
+    /// <summary>Alt+Left and Alt+Right: the month, only where a month is shown</summary>
+    [RelayCommand]
+    private Task StepMonthAsync(string? delta) =>
+        ShowMonthNav && int.TryParse(delta, out var step) ? ChangeMonthAsync(step) : Task.CompletedTask;
+
+    /// <summary>F1: what the program is for, what the colours and the statuses mean, and the keys</summary>
+    [RelayCommand]
+    private Task ShowHelpAsync()
+    {
+        var lines = new List<string>
+        {
+            Loc.T("Šihtarica se upisuje za svaki mjesec. Unesite sate ili odsustvo, pa predajte mjesec na odobravanje. Nakon predaje je zaključana dok je neko ne vrati."),
+            Loc.T("Ako je šihtarica vraćena, pročitajte poruku odobravatelja, ispravite je i predajte ponovo."),
+            Loc.T("Zeleno je redovan rad i odsustva, plavo državni praznik, narandžasto rad praznikom i noćni rad, crveno prekovremeni rad."),
+        };
+        if (IsApprover)
+            lines.Add(Loc.T("Kartica za odobravanje pokazuje šihtarice koje čekaju vašu odluku; kartica tima pokazuje sve ispod vas."));
+        if (IsAdmin)
+            lines.Add(Loc.T("Administracija: osobe, šifre, praznici i revizija. Praznici koje je upisao program su zaključani; vlastite možete mijenjati. Zaboravljenu lozinku osobe postavljate dugmetom s ključem."));
+        lines.Add("");
+        lines.Add(Loc.T("Tipke: F5 osvježi · Ctrl+N novi unos · Alt+lijevo i Alt+desno mjesec · F1 pomoć · Esc zatvara prozor · Enter potvrđuje."));
+        return _dialogs.InfoAsync(Loc.T("Pomoć"), string.Join("\n\n", lines).Replace("\n", "\n"));
     }
 
     /// <summary>The administrator who also approves: the window of the timesheets of the people below, with the list of what waits for a decision</summary>
